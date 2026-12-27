@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import {useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'react-router';
 import {Elements} from '@stripe/react-stripe-js';
 import CheckoutForm from './CheckoutForm'
 
@@ -9,7 +9,7 @@ function Payment(props) {
   const backendAddress = process.env.REACT_APP_DONATION_SERVER_URL
   console.log("backend address: " + backendAddress)
 
-  const [ searchParams, setSearchParams ] = useSearchParams();
+  const [ searchParams ] = useSearchParams();
   var amountInEUR = searchParams.get('amount');
   // set amount in cents
   var amount = parseInt(amountInEUR) * 100;

@@ -1,14 +1,14 @@
 # Build stage for compiling the Frontend app
-FROM node:16.6.1-alpine3.14 as build
+FROM node:24-alpine AS build
 WORKDIR /app
 ENV PATH /app/node_modules/.bin:$PATH
 COPY package.json ./
 COPY package-lock.json ./
-RUN npm ci && npm install react-scripts@4.0.3 -g
+RUN npm ci
 COPY . ./
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.24.0-alpine3.17-slim  as final
+FROM nginxinc/nginx-unprivileged:stable-alpine-slim AS final
 USER nginx
 COPY --from=build /app/nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/build /usr/share/nginx/html
