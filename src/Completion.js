@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import fingerGuns from './img/FingerGuns.png'
 
 function Completion(props) {
-  const [ messageBody, setMessageBody ] = useState('');
+  const [ , setMessageBody ] = useState('');
   const { stripePromise } = props;
 
   useEffect(() => {

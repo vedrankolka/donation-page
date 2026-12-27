@@ -4,7 +4,7 @@ import Completion from './Completion'
 import About from './About'
 
 import {useEffect, useState} from 'react';
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {BrowserRouter, Routes, Route} from 'react-router';
 
 import {loadStripe} from '@stripe/stripe-js';
 import Donation from './Donate';
